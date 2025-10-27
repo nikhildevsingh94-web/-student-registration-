@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABES Engineering College - Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>ABES Engineering College</h1>
+    <p>Student Registration Portal</p>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Register</a>
+        <a href="#">Instructions</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="container">
+    <h2>Instructions</h2>
+    <p>Please fill in all the required fields carefully before submitting the registration form. All fields marked with * are mandatory.</p>
+</section>
+
+<section class="form-section container">
+    <h2>Registration Form</h2>
+
+    <form id="regForm">
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label>Full Name *</label>
+            <input type="text" id="name" required>
+
+            <label>Email *</label>
+            <input type="email" id="email" required>
+
+            <label>Date of Birth *</label>
+            <input type="date" id="dob" required>
+
+            <label>Gender *</label>
+            <div class="gender-row">
+                <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Academic Details</legend>
+            <label>Course *</label>
+            <select id="course" required>
+                <option value="">--Select Course--</option>
+                <option>B.Tech (CSE)</option>
+                <option>B.Tech (AIML)</option>
+                <option>BCA</option>
+            </select>
+
+            <label>Year *</label>
+            <select id="year" required>
+                <option value="">--Select Year--</option>
+                <option>1st</option>
+                <option>2nd</option>
+                <option>3rd</option>
+                <option>4th</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Login Details</legend>
+            <label>Username *</label>
+            <input type="text" id="username" required>
+
+            <label>Password *</label>
+            <input type="password" id="password" required>
+        </fieldset>
+
+        <div class="btn-box">
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+    </form>
+</section>
+
+<section class="container recent">
+    <h2>Recent Registrations</h2>
+    <table id="regTable">
+        <tr>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Year</th>
+            <th>Email</th>
+        </tr>
+        <tr>
+            <td>Rahul kumar</td>
+            <td>B.Tech (CSE)</td>
+            <td>2nd</td>
+            <td>aditya.cse@abes.edu</td>
+        </tr>
+        <tr>
+            <td>Anjali sharma</td>
+            <td>B.Tech (AIML)</td>
+            <td>1st</td>
+            <td>sneha.aiml@abes.edu</td>
+        </tr>
+        <tr>
+            
+        </tr>
+    </table>
+</section>
+
+<footer>
+    <p>Contact us at abes@college.edu</p>
+    <p>© 2025 ABES EC, Ghaziabad</p>
+</footer>
+
+<script>
+document.getElementById("regForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let year = document.getElementById("year").value;
+    let course = document.getElementById("course").value;
+
+    let table = document.getElementById("regTable");
+    let row = table.insertRow(-1);
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = course;
+    row.insertCell(2).innerHTML = year;
+    row.insertCell(3).innerHTML = email;
+
+    alert("Registration Successful ✅");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
